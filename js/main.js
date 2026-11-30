@@ -25,6 +25,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
   }
 
+  /* ---------- copy email: icon button, tooltip flips to "Copied!" ---------- */
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    const tip = btn.dataset.tip;
+    const status = btn.nextElementSibling; // visually-hidden role="status" for screen readers
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // clipboard API is blocked on file:// and old browsers; fall back to a temp textarea
+        const ta = Object.assign(document.createElement("textarea"), { value: text });
+        document.body.append(ta); ta.select();
+        ok = document.execCommand("copy"); ta.remove();
+      }
+      const msg = ok ? "Copied!" : "Copy failed";
+      btn.dataset.tip = msg;
+      btn.classList.add("is-copied");
+      if (status) status.textContent = ok ? "Email address copied" : "Could not copy email address";
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.dataset.tip = tip; btn.classList.remove("is-copied"); }, 1500);
+    });
+  });
+
   /* ---------- footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 

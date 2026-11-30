@@ -166,6 +166,14 @@ a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; 
 .info-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
 .info-list li { display: flex; gap: 12px; align-items: center; }
 .info-list .icon { color: var(--accent); }
+
+/* copy-email icon button with CSS tooltip (text comes from data-tip; JS swaps it to "Copied!") */
+.copy-btn { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: -4px; padding: 0; border: none; border-radius: var(--radius-sm); background: transparent; cursor: pointer; }
+.copy-btn:hover { background: var(--bg-soft); }
+.copy-btn .icon { width: 18px; height: 18px; }
+.copy-btn::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: var(--c-navy); color: #fff; font-size: 0.8rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.copy-btn:hover::after, .copy-btn:focus-visible::after, .copy-btn.is-copied::after { opacity: 1; }
+.copy-btn.is-copied::after { background: var(--success); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
 .fact { background: var(--bg-soft); border-radius: var(--radius-sm); padding: 16px; }
 .fact strong { display: block; font-family: var(--font-head); }
