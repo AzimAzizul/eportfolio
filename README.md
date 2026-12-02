@@ -1,6 +1,7 @@
 # E-Portfolio (HCI Assignment 1)
 
 Static site: HTML, CSS, vanilla JavaScript. No build step.
+Live: https://azimazizul.github.io/eportfolio/
 
 ## Files
 
@@ -8,18 +9,18 @@ Static site: HTML, CSS, vanilla JavaScript. No build step.
 |---|---|
 | `index.html` | Home |
 | `about.html` | About me and contact details |
-| `academic.html` | Education timeline, certificate lightbox, certifications |
+| `academic.html` | Education timeline, certificate galleries, certifications |
 | `works.html` | Project cards, category filter, project detail popups |
-| `qualities.html` | Expandable quality cards (STAR examples) and skills |
+| `qualities.html` | Quality cards (STAR examples) and skills |
 | `contact.html` | Mock contact form with validation (sends nothing) |
 | `css/style.css` | One shared stylesheet. Colours and fonts are variables at the top |
 | `js/main.js` | Shared interactions (menu, dialogs, filter, form) |
-| `images/` | Placeholder SVGs: replace with your photo, screenshots and redacted certificate scans |
-| `cv/cv.pdf` | Placeholder CV: replace with your real CV |
+| `images/` | Photos, project screenshots and redacted certificate scans |
+| `cv/cv.pdf` | Resume (PDF) |
 
 ## Run it
 
-Opening `index.html` directly works. For Figma capture (html.to.design), serve it on localhost:
+Opening `index.html` directly works. For a local server:
 
 ```
 python -m http.server 5500
@@ -27,11 +28,10 @@ python -m http.server 5500
 
 Then open http://localhost:5500
 
-## Placeholders
+## Cache busting
 
-Every invented or unconfirmed detail has `class="ph"` and shows **red with a dashed underline**.
-Find them all: search the HTML files for `class="ph`.
-Before the final screenshots, delete the `.ph { ... }` rule near the top of `css/style.css`.
+GitHub Pages caches files for 10 minutes. When `css/style.css` or `js/main.js` changes,
+bump the `?v=N` on their links in all 6 HTML files.
 
 ## Swap the palette
 

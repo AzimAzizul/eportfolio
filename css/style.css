@@ -37,12 +37,6 @@
   --container: 1120px;
 }
 
-/* =========================================================
-   Placeholder marker: every invented detail has class="ph".
-   For final screenshots, delete this one rule.
-   ========================================================= */
-.ph { color: var(--error) !important; text-decoration: underline dashed var(--error); text-underline-offset: 3px; }
-
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -145,7 +139,6 @@ a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; 
 .social { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .social a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 2px solid currentColor; text-decoration: none; font-weight: 500; }
 .social a:hover { background: rgba(255,255,255,0.12); }
-.site-footer .ph { color: var(--c-amber) !important; text-decoration-color: var(--c-amber); }
 
 /* =========================================================
    Page: Home
