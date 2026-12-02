@@ -7,11 +7,11 @@ Live: https://azimazizul.github.io/eportfolio/
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home |
+| `index.html` | Home, with a shuffle photo deck |
 | `about.html` | About me and contact details |
 | `academic.html` | Education timeline, certificate galleries, certifications |
 | `works.html` | Project cards, category filter, project detail popups |
-| `qualities.html` | Quality cards (STAR examples) and skills |
+| `qualities.html` | Interview chat (pick a question, get a real example) and skills |
 | `contact.html` | Mock contact form with validation (sends nothing) |
 | `css/style.css` | One shared stylesheet. Colours and fonts are variables at the top |
 | `js/main.js` | Shared interactions (menu, dialogs, filter, form) |

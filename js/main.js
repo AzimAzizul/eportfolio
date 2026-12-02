@@ -13,16 +13,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- quality cards: always open on desktop, collapsible on phone ---------- */
-  const qualities = document.querySelectorAll(".quality");
-  if (qualities.length) {
-    const desktop = window.matchMedia("(min-width: 861px)");
-    const sync = () => { if (desktop.matches) qualities.forEach((q) => (q.open = true)); };
-    sync();
-    desktop.addEventListener("change", sync);
-    qualities.forEach((q) => q.querySelector("summary").addEventListener("click", (e) => {
-      if (desktop.matches) e.preventDefault();
-    }));
+  /* ---------- qualities interview chat: chip asks, typing dots, then the reply ---------- */
+  if (document.getElementById("chat-log")) {
+      // Each answer is a real example in a natural voice; keep to true facts only.
+      const STORIES = {
+        teamwork: {
+          q: "Tell me about a time you showed teamwork.",
+          a: "During the DevLeague 2026 Hackathon by TalentLab, our team had limited time to build a working platform. I was in charge of the frontend and the AI chatbot, so I started coordinating the API integration with our backend teammates early and kept sharing my progress along the way. Everything came together, and we delivered a working prototype in time.",
+        },
+        communication: {
+          q: "How do you handle communication?",
+          a: "While organising Battle of Coders, a university hackathon at D'FTMK Technity 2026, we noticed that the participants' rest area wasn't separated by gender. We asked some of the female participants whether they would like a separate rest area so they could feel more comfortable, and they said yes. I then coordinated with the technical secretariat to get memo boards and fabric to partition a space, so the female participants could rest with peace of mind.",
+        },
+        problem: {
+          q: "Tell me about a problem you solved.",
+          a: "In our Signboard Classifier project, the first model kept mixing up signboards that looked alike. To improve its accuracy, I collected a more diverse set of signboard images and retrained the model so it could recognise different variations. After that, it classified the signboards better.",
+        },
+        adaptability: {
+          q: "When did you have to adapt to something new?",
+          a: "In my Distributed Application Development subject, we had to work with local large language models, which I had never used before. The goal was to connect a Java application to AI models running locally, so I taught myself LangChain4j using online resources and built a small test app first. In the end, our group experimented with 5 different models and 4 prompting techniques.",
+        },
+        leadership: {
+          q: "Have you ever taken a leadership role?",
+          a: "Yes! I was the Deputy Director of Battle of Coders, a university hackathon at D'FTMK Technity 2026. I helped oversee the event and made sure participants' needs were met, from coordinating student welfare to sorting out power issues at the venue with the right team members. Even with those surprises, we kept the event running smoothly.",
+        },
+      };
+
+      const log = document.getElementById("chat-log");
+      const chips = document.querySelectorAll(".chat-chips .chip");
+      const reset = document.getElementById("chat-reset");
+      const progress = document.getElementById("chat-progress");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms));
+      let lastSender = null;
+
+      // one message row; consecutive messages from me share a single avatar (on the last one)
+      const add = (who, html) => {
+        if (who === "me" && lastSender === "me") log.lastElementChild.querySelector(".msg-avatar")?.classList.add("is-hidden");
+        const row = document.createElement("div");
+        row.className = `msg msg-${who}`;
+        row.innerHTML = (who === "me" ? '<img class="msg-avatar" src="images/photo.jpg" alt="">' : "") + `<div class="bubble">${html}</div>`;
+        log.append(row);
+        log.scrollTop = log.scrollHeight;
+        lastSender = who;
+        return row;
+      };
+      const typing = async (ms) => {
+        const row = add("me", '<span class="typing" aria-label="Azim is typing"><span></span><span></span><span></span></span>');
+        row.querySelector(".bubble").style.padding = "0";
+        await wait(ms);
+        row.remove();
+        lastSender = log.lastElementChild?.classList.contains("msg-me") ? "me" : "you";
+        log.lastElementChild?.querySelector(".msg-avatar")?.classList.remove("is-hidden");
+      };
+      const lock = (on) => { chips.forEach((c) => (c.disabled = on)); reset.disabled = on; };
+      const updateProgress = () => {
+        const n = document.querySelectorAll(".chat-chips .is-asked").length;
+        progress.textContent = `${n} of ${chips.length} asked`;
+      };
+
+      const greet = () => {
+        log.innerHTML = ""; lastSender = null;
+        add("me", "Hi, I'm Azim! 👋 Thanks for stopping by.");
+        add("me", "Pick a question below and I'll tell you a real story from my experience.");
+      };
+
+      chips.forEach((chip) => chip.addEventListener("click", async () => {
+        const s = STORIES[chip.dataset.q];
+        lock(true);
+        add("you", s.q);
+        await typing(1400);
+        add("me", s.a);
+        chip.classList.add("is-asked");
+        chip.setAttribute("aria-label", `${chip.textContent.trim()} (asked)`);
+        updateProgress();
+        lock(false);
+      }));
+
+      reset.addEventListener("click", () => {
+        chips.forEach((c) => { c.classList.remove("is-asked"); c.removeAttribute("aria-label"); });
+        updateProgress();
+        greet();
+      });
+
+      greet();
   }
 
   /* ---------- home photo deck: click swings the top card out, then tucks it at the back ---------- */
@@ -31,7 +105,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cards = [...deck.querySelectorAll(".deck-card")];
     const count = document.querySelector(".deck-count");
     const title = document.querySelector("[data-deck-title]");
-    const desc = document.querySelector("[data-deck-desc]");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let top = 0;
     let busy = false;
@@ -44,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const c = cards[top];
       count.textContent = `${top + 1} / ${cards.length}`;
       title.textContent = c.querySelector(".deck-card-title").textContent + ".";
-      desc.textContent = c.dataset.desc;
     };
     deck.addEventListener("click", () => {
       if (busy) return;

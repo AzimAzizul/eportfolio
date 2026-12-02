@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qualities · Azim Azizul Portfolio</title>
-  <meta name="description" content="Personal qualities with real examples, and technical skills.">
+  <meta name="description" content="Personal qualities told as an interview chat, with real STAR examples.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,89 +38,41 @@
 
     <header class="page-head">
       <h1>Qualities &amp; skills</h1>
-      <p>What I am like to work with. Each quality comes with a real example, told as Situation, Task, Action and Result.</p>
+      <p>Interview me! Pick a question below and I will answer with a real example from my projects and university life.</p>
     </header>
 
     <section class="section" aria-labelledby="q-title">
-      <h2 id="q-title">Personal qualities</h2>
-      <div class="quality-list">
+      <h2 id="q-title" class="visually-hidden">Personal qualities</h2>
+      <div class="card chat">
+        <div class="chat-head">
+          <img src="images/photo.jpg" alt="">
+          <div>
+            <strong>Azim Azizul</strong>
+            <span class="chat-status">Online · answers with real stories</span>
+          </div>
+          <button class="chat-reset" type="button" id="chat-reset">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Restart
+          </button>
+        </div>
 
-        <details class="card quality" open>
-          <summary>
-            <span class="quality-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-            <div><h3>Teamwork</h3><p>E-commerce hackathon project</p></div>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>Our team participated in a hackathon to develop an e-commerce platform within a limited timeframe.</dd></div>
-            <div><dt>Task</dt><dd>I was responsible for developing the frontend and AI chatbot.</dd></div>
-            <div><dt>Action</dt><dd>I coordinated API integration with backend teammates early and shared progress regularly to ensure smooth integration.</dd></div>
-            <div><dt>Result</dt><dd>We successfully delivered a working prototype within the given timeframe.</dd></div>
-          </dl>
-        </details>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Interview chat"></div>
 
-        <details class="card quality">
-          <summary>
-            <span class="quality-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-            <div><h3>Communication</h3><p>Hackathon: Battle of Coders, D'FTMK Technity 2026</p></div>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>I was involved in organising a university hackathon with multiple teams and participants.</dd></div>
-            <div><dt>Task</dt><dd>I helped handle participants' questions and communicate important event information.</dd></div>
-            <div><dt>Action</dt><dd>I communicated with participants and team members to address enquiries and ensure everyone received the necessary information.</dd></div>
-            <div><dt>Result</dt><dd>Helped maintain clear communication and smooth coordination throughout the event.</dd></div>
-          </dl>
-        </details>
-
-        <details class="card quality">
-          <summary>
-            <span class="quality-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
-            <div><h3>Problem-solving</h3><p>Machine Learning / Signboard Classifier project</p></div>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>Our initial machine learning model struggled to distinguish between visually similar signboards.</dd></div>
-            <div><dt>Task</dt><dd>Improve the model's classification accuracy.</dd></div>
-            <div><dt>Action</dt><dd>I collected more diverse signboard images and retrained the model to improve its ability to recognise different variations.</dd></div>
-            <div><dt>Result</dt><dd>The model showed improved classification performance.</dd></div>
-          </dl>
-        </details>
-
-        <details class="card quality">
-          <summary>
-            <span class="quality-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span>
-            <div><h3>Adaptability</h3><p>BITP3123 project</p></div>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>The project required us to work with local Large Language Models (LLMs), a technology I had never used before.</dd></div>
-            <div><dt>Task</dt><dd>Integrate a Java application with locally hosted AI models.</dd></div>
-            <div><dt>Action</dt><dd>I independently learned LangChain4j through its documentation and developed a small test application.</dd></div>
-            <div><dt>Result</dt><dd>Our group successfully experimented with 5 different models and 4 prompting techniques.</dd></div>
-          </dl>
-        </details>
-
-        <details class="card quality">
-          <summary>
-            <span class="quality-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4m0 0h13l-2 4 2 4H4"/></svg></span>
-            <div><h3>Leadership</h3><p>Hackathon: Battle of Coders, D'FTMK Technity 2026 – Deputy Director</p></div>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>I was appointed as the Deputy Director for a university hackathon.</dd></div>
-            <div><dt>Task</dt><dd>Assist in overseeing event operations and ensuring participants' needs were addressed.</dd></div>
-            <div><dt>Action</dt><dd>I helped coordinate student welfare, addressed venue-related power issues and communicated with relevant team members to resolve operational challenges.</dd></div>
-            <div><dt>Result</dt><dd>Contributed to keeping event operations running smoothly despite unexpected challenges.</dd></div>
-          </dl>
-        </details>
+        <div class="chat-ask">
+          <p class="chat-ask-head"><span id="chat-prompt">Ask me about…</span><span id="chat-progress">0 of 5 asked</span></p>
+          <div class="chat-chips" role="group" aria-label="Interview questions">
+            <button class="chip" type="button" data-q="teamwork"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Teamwork</button>
+            <button class="chip" type="button" data-q="communication"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Communication</button>
+            <button class="chip" type="button" data-q="problem"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Problem-solving</button>
+            <button class="chip" type="button" data-q="adaptability"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Adaptability</button>
+            <button class="chip" type="button" data-q="leadership"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4m0 0h13l-2 4 2 4H4"/></svg>Leadership</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="s-title">
       <h2 id="s-title">Technical skills</h2>
       <p class="muted">Tools I have used in the projects on my Works page.</p>
-
       <div class="skill-group">
         <h3>Web</h3>
         <div class="skills-grid">
@@ -129,7 +81,6 @@
           <span class="skill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Figma</span>
         </div>
       </div>
-
       <div class="skill-group">
         <h3>Back end &amp; data</h3>
         <div class="skills-grid">
@@ -139,7 +90,6 @@
           <span class="skill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v6M18 9a9 9 0 0 1-9 9"/></svg>Git &amp; GitHub</span>
         </div>
       </div>
-
       <div class="skill-group">
         <h3>AI &amp; ML</h3>
         <div class="skills-grid">
@@ -150,10 +100,6 @@
       </div>
     </section>
 
-    <nav class="page-nav" aria-label="Page">
-      <a href="works.html" class="prev"><small>← Previous</small>Works</a>
-      <a href="contact.html" class="next"><small>Next →</small>Contact</a>
-    </nav>
   </main>
 
   <footer class="site-footer">
@@ -169,5 +115,6 @@
       </ul>
     </div>
   </footer>
+
 </body>
 </html>
