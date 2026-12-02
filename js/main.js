@@ -221,11 +221,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- contact form validation (mock: sends nothing) ---------- */
+  /* ---------- contact form: live validation, then send through Web3Forms ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
     const submit = form.querySelector("button[type=submit]");
     const success = document.getElementById("form-success");
+    const failure = document.getElementById("form-error");
     const msg = form.elements.message;
     const counter = document.getElementById("message-count");
     const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -262,16 +263,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     msg.addEventListener("input", () => (counter.textContent = `${msg.value.trim().length} / 10 minimum`));
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!fields.every((f) => check(f, true))) return;
-      success.hidden = false;
-      success.querySelector("[data-name]").textContent = form.elements.name.value.trim();
-      form.reset();
-      fields.forEach((f) => f.closest(".field").classList.remove("valid", "invalid"));
-      counter.textContent = "0 / 10 minimum";
-      refresh();
-      success.focus();
+      success.hidden = true;
+      failure.hidden = true;
+      const label = submit.innerHTML;
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      const data = Object.fromEntries(new FormData(form));
+      data.topic = data.subject;
+      data.subject = `E-Portfolio message: ${data.topic}`; // Web3Forms uses "subject" as the email subject line
+      data.from_name = "E-Portfolio contact form";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+        success.hidden = false;
+        success.querySelector("[data-name]").textContent = form.elements.name.value.trim();
+        form.reset();
+        fields.forEach((f) => f.closest(".field").classList.remove("valid", "invalid"));
+        counter.textContent = "0 / 10 minimum";
+        success.focus();
+      } catch {
+        failure.hidden = false; // keep what they typed so nothing is lost
+        failure.focus();
+      } finally {
+        submit.innerHTML = label;
+        refresh();
+      }
     });
     refresh();
   }

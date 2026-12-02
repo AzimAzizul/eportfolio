@@ -8,15 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <script src="js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script src="js/main.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="container nav-bar" aria-label="Main">
-      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">&lt;/&gt;</span><span>Azim Azizul</span></a>
+      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">&lt;/&gt;</span><span>E-Portfolio</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="nav-toggle-label">Menu</span>
       </button>
@@ -46,12 +46,22 @@
         <div class="alert-success" id="form-success" role="status" tabindex="-1" hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
           <div>
-            <strong>Message ready, thank you <span data-name></span>!</strong>
-            <p>This is a demo form, so nothing was actually sent. Please email me directly for now.</p>
+            <strong>Message sent, thank you <span data-name></span>!</strong>
+            <p>It is in my inbox now. I will reply to your email within 2 working days.</p>
+          </div>
+        </div>
+        <div class="alert-error" id="form-error" role="alert" tabindex="-1" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+          <div>
+            <strong>Sorry, your message was not sent.</strong>
+            <p>Your text is still in the form. Please try again, or email me at <a href="mailto:azimazizul050203@gmail.com">azimazizul050203@gmail.com</a>.</p>
           </div>
         </div>
 
+        <!-- sends through Web3Forms (web3forms.com); the access key only lets the form email its owner -->
         <form id="contact-form" novalidate>
+          <input type="hidden" name="access_key" value="72ad84e0-e053-45b8-8a16-bf612865b174">
+          <div class="visually-hidden" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
           <p class="muted">Fields marked <span class="req">*</span> are required.</p>
 
           <div class="field">

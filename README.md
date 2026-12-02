@@ -12,7 +12,7 @@ Live: https://azimazizul.github.io/eportfolio/
 | `academic.html` | Education timeline, certificate galleries, certifications |
 | `works.html` | Project cards, category filter, project detail popups |
 | `qualities.html` | Interview chat (pick a question, get a real example) and skills |
-| `contact.html` | Mock contact form with validation (sends nothing) |
+| `contact.html` | Contact form with live validation, sent to my email through Web3Forms |
 | `css/style.css` | One shared stylesheet. Colours and fonts are variables at the top |
 | `js/main.js` | Shared interactions (menu, dialogs, filter, form) |
 | `images/` | Photos, project screenshots and redacted certificate scans |
