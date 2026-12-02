@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,18 +56,22 @@
         </div>
         <p class="hero-hint">Open to <span>internship from Oct 2027 - Feb 2028</span> · Resume is a PDF file</p>
       </div>
-      <!-- photo deck: click sends the top card to the back; js/main.js fills the caption below -->
+      <!-- photo deck: click sends the top card to the back; js/main.js updates the counter below -->
       <div class="deck-wrap">
         <button class="deck" type="button" aria-label="Shuffle photos" aria-describedby="deck-info">
-          <span class="deck-card" data-desc="Me standing in front of a wooden kampung house.">
+          <span class="deck-card">
             <img src="images/photo-home.jpg" alt="Azim Azizul standing in front of a wooden kampung house" width="800" height="1000" style="object-position: 50% 80%">
-            <span class="deck-card-title">At a kampung house</span>
+            <span class="deck-card-title">Raya 2026</span>
           </span>
-          <span class="deck-card" data-desc="With my classmates after receiving our latest Dean's Award at UTeM.">
+          <span class="deck-card">
             <img src="images/moment-deans-award.jpg" alt="Azim and classmates holding their Dean's Award certificates under palm trees" width="1000" height="750">
             <span class="deck-card-title">Dean's Award</span>
           </span>
-          <span class="deck-card" data-desc="With my classmates on our last day at Kolej Matrikulasi Negeri Sembilan.">
+          <span class="deck-card">
+            <img src="images/moment-ai-olympiad.jpg" alt="Azim and a teammate receiving the AI Data Olympiad 2024 champion prize" width="1000" height="750">
+            <span class="deck-card-title">First award in uni</span>
+          </span>
+          <span class="deck-card">
             <img src="images/moment-matric.jpg" alt="Azim and classmates posing together on the last day of matriculation" width="1000" height="750">
             <span class="deck-card-title">Last day of matriculation</span>
           </span>
@@ -77,9 +81,8 @@
           Click or tap the photos to shuffle
         </p>
         <p class="deck-info" id="deck-info" aria-live="polite">
-          <span class="deck-count">1 / 3</span>
-          <span class="visually-hidden" data-deck-title>At a kampung house.</span>
-          <span data-deck-desc>Me standing in front of a wooden kampung house.</span>
+          <span class="deck-count">1 / 4</span>
+          <span class="visually-hidden" data-deck-title>Raya 2026.</span>
         </p>
       </div>
     </section>
