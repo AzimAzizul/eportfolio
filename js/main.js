@@ -25,6 +25,41 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
   }
 
+  /* ---------- home photo deck: click swings the top card out, then tucks it at the back ---------- */
+  const deck = document.querySelector(".deck");
+  if (deck) {
+    const cards = [...deck.querySelectorAll(".deck-card")];
+    const count = document.querySelector(".deck-count");
+    const title = document.querySelector("[data-deck-title]");
+    const desc = document.querySelector("[data-deck-desc]");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let top = 0;
+    let busy = false;
+    const render = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - top + cards.length) % cards.length;
+        c.dataset.pos = Math.min(pos, 3); // cards past the 3rd wait hidden behind
+        c.style.zIndex = cards.length - pos;
+      });
+      const c = cards[top];
+      count.textContent = `${top + 1} / ${cards.length}`;
+      title.textContent = c.querySelector(".deck-card-title").textContent + ".";
+      desc.textContent = c.dataset.desc;
+    };
+    deck.addEventListener("click", () => {
+      if (busy) return;
+      busy = true;
+      cards[top].classList.add("is-leaving");
+      setTimeout(() => {
+        cards[top].classList.remove("is-leaving");
+        top = (top + 1) % cards.length;
+        render();
+        busy = false;
+      }, still.matches ? 0 : 320);
+    });
+    render();
+  }
+
   /* ---------- copy email: icon button, tooltip flips to "Copied!" ---------- */
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     const tip = btn.dataset.tip;
